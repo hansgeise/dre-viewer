@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dre-viewer
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 120
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD_HASH
+        sync: false        # preencher no painel do Render
+      - key: USERS_JSON
+        sync: false        # preencher no painel do Render (opcional)
+      - key: RENDER_API_KEY
+        sync: false        # preencher no painel do Render (para gestão de usuários)
